@@ -1,0 +1,22 @@
+{
+  "task_id": "evt-7f1c78a6",
+  "created_at": "2026-04-07T07:06:16.863417+00:00",
+  "lifecycle": [
+    "NEW",
+    "PLANNED",
+    "EXECUTING",
+    "REVIEWING",
+    "DONE"
+  ],
+  "summary": "Event-driven flow finished in mock mode",
+  "files": [
+    "demo.py",
+    "tests/test_demo.py"
+  ],
+  "commands": [
+    "pytest",
+    "python -m unittest"
+  ],
+  "review_outcome": "approved",
+  "errors": []
+}

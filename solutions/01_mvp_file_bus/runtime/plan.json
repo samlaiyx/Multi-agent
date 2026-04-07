@@ -1,0 +1,11 @@
+{
+  "task_id": "mvp-beab10e8",
+  "planner": "claude-mock",
+  "prompt": "You are Claude Code acting as a planner.\n\nTask:\n{\n  \"title\": \"demo-mvp\",\n  \"objective\": \"Demonstrate the smallest Claude/Codex collaboration loop.\",\n  \"constraints\": [\n    \"minimal change\",\n    \"tests required\",\n    \"review required\"\n  ],\n  \"acceptance_criteria\": [\n    \"plan exists\",\n    \"execution exists\",\n    \"review exists\",\n    \"report exists\"\n  ]\n}\n\nPlease analyze this task and create a plan. Return ONLY a JSON object with this exact structure:\n\n{\n  \"summary\": \"brief summary of the plan\",\n  \"boundaries\": [\"what is in scope\", \"what is out of scope\"],\n  \"risks\": [\"potential risk 1\", \"potential risk 2\"],\n  \"steps\": [\"step 1\", \"step 2\", \"step 3\"],\n  \"tests\": [\"test requirement 1\", \"test requirement 2\"],\n  \"regression_checks\": [\"check 1\", \"check 2\"]\n}\n\nIMPORTANT: Return ONLY the JSON object above, no other text or markdown formatting.",
+  "steps": [
+    "understand task",
+    "set boundaries",
+    "define execution steps",
+    "define review checkpoints"
+  ]
+}

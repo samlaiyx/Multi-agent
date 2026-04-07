@@ -1,0 +1,38 @@
+{
+  "summary": "在 shared/ 目录下创建 data_analyzer.py，提供基础统计分析功能（均值、中位数、标准差），使用纯 Python 标准库实现，控制在 80 行以内",
+  "boundaries": [
+    "范围内：创建 data_analyzer.py 文件，实现三个基础统计函数（均值、中位数、标准差），添加文档字符串，处理边界情况",
+    "范围外：不涉及现有文件修改，不添加复杂统计功能（如回归分析、假设检验），不创建测试文件，不修改其他 shared/ 模块"
+  ],
+  "risks": [
+    "空列表或 None 输入可能导致异常，需要明确的边界处理",
+    "标准差计算涉及除法，样本量为 1 时需要特殊处理",
+    "中位数计算需要排序，可能影响原始数据（需使用副本）",
+    "浮点数精度问题可能在极端数据下出现"
+  ],
+  "steps": [
+    "在 shared/ 目录下创建 data_analyzer.py 文件",
+    "实现 calculate_mean 函数：计算算术平均值，处理空列表返回 None",
+    "实现 calculate_median 函数：计算中位数，处理奇偶数量情况，处理空列表返回 None",
+    "实现 calculate_std 函数：计算样本标准差，处理空列表和单元素列表返回 None 或 0",
+    "为每个函数添加详细的文档字符串（参数、返回值、异常说明）",
+    "运行 python -m py_compile shared/data_analyzer.py 验证语法",
+    "手动测试边界情况（空列表、单元素、正常数据）"
+  ],
+  "tests": [
+    "验证 calculate_mean([1, 2, 3, 4, 5]) 返回 3.0",
+    "验证 calculate_median([1, 2, 3, 4, 5]) 返回 3",
+    "验证 calculate_median([1, 2, 3, 4]) 返回 2.5",
+    "验证 calculate_std([2, 4, 4, 4, 5, 5, 7, 9]) 返回约 2.0",
+    "验证所有函数对空列表 [] 返回 None 或抛出明确异常",
+    "验证 calculate_std([5]) 返回 0.0（单元素标准差为 0）",
+    "运行 python -m py_compile shared/data_analyzer.py 确认无语法错误"
+  ],
+  "regression_checks": [
+    "运行 scripts/run_all_tests.py 确保现有测试全部通过",
+    "运行 scripts/run_all_demos.py 确保所有演示仍可正常运行",
+    "检查 shared/ 目录下其他模块（protocol.py、agent_gateways.py 等）未被意外修改",
+    "确认 data_analyzer.py 文件大小在 80 行以内",
+    "确认代码风格与现有 shared/ 模块一致（缩进、命名规范）"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "task_id": "dag-e59cfb20",
+  "executor": "codex-mock",
+  "prompt": "You are Codex acting as executor. Follow the plan, keep changes minimal, run tests, and return strict JSON with keys: changed_files, commands_run, notes.\nTASK={\"title\": \"demo-dag\", \"objective\": \"Demonstrate DAG orchestration with 4 agents: plan -> exec -> test -> review\", \"constraints\": [\"follow DAG dependencies\", \"tests required\", \"review required\"], \"acceptance_criteria\": [\"plan created\", \"execution completed\", \"tests passed\", \"review approved\"]}\nPLAN={\"task_id\": \"dag-e59cfb20\", \"executor\": \"codex-mock\", \"prompt\": \"You are Codex acting as executor. Follow the plan, keep changes minimal, run tests, and return strict JSON with keys: changed_files, commands_run, notes.\\nTASK={\\\"title\\\": \\\"demo-dag\\\", \\\"objective\\\": \\\"Demonstrate DAG orchestration with 4 agents: plan -> exec -> test -> review\\\", \\\"constraints\\\": [\\\"follow DAG dependencies\\\", \\\"tests required\\\", \\\"review required\\\"], \\\"acceptance_criteria\\\": [\\\"plan created\\\", \\\"execution completed\\\", \\\"tests passed\\\", \\\"review approved\\\"]}\\nPLAN={\\\"task_id\\\": \\\"dag-e59cfb20\\\", \\\"planner\\\": \\\"claude-mock\\\", \\\"prompt\\\": \\\"You are Claude Code acting as planner. Return strict JSON with keys: summary, boundaries, risks, steps, tests, regression_checks.\\\\nTASK={\\\\\\\"title\\\\\\\": \\\\\\\"demo-dag\\\\\\\", \\\\\\\"objective\\\\\\\": \\\\\\\"Demonstrate DAG orchestration with 4 agents: plan -> exec -> test -> review\\\\\\\", \\\\\\\"constraints\\\\\\\": [\\\\\\\"follow DAG dependencies\\\\\\\", \\\\\\\"tests required\\\\\\\", \\\\\\\"review required\\\\\\\"], \\\\\\\"acceptance_criteria\\\\\\\": [\\\\\\\"plan created\\\\\\\", \\\\\\\"execution completed\\\\\\\", \\\\\\\"tests passed\\\\\\\", \\\\\\\"review approved\\\\\\\"]}\\\", \\\"steps\\\": [\\\"understand task\\\", \\\"set boundaries\\\", \\\"define execution steps\\\", \\\"define review checkpoints\\\"]}\", \"changed_files\": [\"demo.py\", \"tests/test_demo.py\"], \"commands_run\": [\"pytest\", \"python -m unittest\"], \"notes\": \"Mock execution completed\"}",
+  "changed_files": [
+    "demo.py",
+    "tests/test_demo.py"
+  ],
+  "commands_run": [
+    "pytest",
+    "python -m unittest"
+  ],
+  "notes": "Mock execution completed"
+}

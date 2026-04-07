@@ -1,0 +1,67 @@
+You are Codex acting as an executor.
+
+Task:
+{
+  "title": "Add CLI entry point",
+  "objective": "Create a cli.py file that provides a command-line interface for running different solutions",
+  "constraints": [
+    "Use argparse for CLI parsing",
+    "Support --solution and --mode arguments",
+    "Add --help documentation",
+    "Keep code under 100 lines",
+    "Follow existing code style"
+  ],
+  "acceptance_criteria": [
+    "cli.py file created in project root",
+    "Can run: python cli.py --solution 01 --mode mock",
+    "Help text is clear and complete",
+    "Code passes basic syntax check"
+  ]
+}
+
+Plan:
+{
+  "summary": "Create a minimal CLI entry point (cli.py) in the project root that uses argparse to dispatch to existing solution runners with --solution and --mode flags",
+  "boundaries": [
+    "IN SCOPE: Create cli.py with argparse, --solution (01/02/03), --mode (mock/real), --help text, dispatch logic to existing runners",
+    "IN SCOPE: Basic validation of solution/mode combinations",
+    "OUT OF SCOPE: Modifying existing solution code or runners",
+    "OUT OF SCOPE: Adding new features beyond basic dispatch",
+    "OUT OF SCOPE: Complex error handling or logging infrastructure"
+  ],
+  "risks": [
+    "Import paths may differ when running from project root vs solution directories",
+    "Existing demo runners may expect to be invoked from their own directory (CWD assumptions)",
+    "Mode 'real' may not exist for all solutions yet"
+  ],
+  "steps": [
+    "Read existing solution runners (01_mvp_file_bus/mvp_orchestrator.py, 02_event_driven/event_orchestrator.py, 03_service_orchestrator/service.py) to understand their entry points",
+    "Read scripts/run_all_demos.py to understand how solutions are currently invoked",
+    "Create cli.py with argparse setup for --solution and --mode",
+    "Implement dispatch logic that imports and runs the appropriate solution",
+    "Add clear --help documentation",
+    "Test syntax with python -m py_compile cli.py",
+    "Test basic invocation: python cli.py --solution 01 --mode mock"
+  ],
+  "tests": [
+    "python -m py_compile cli.py passes",
+    "python cli.py --help shows clear usage",
+    "python cli.py --solution 01 --mode mock runs successfully",
+    "Invalid arguments show helpful error messages"
+  ],
+  "regression_checks": [
+    "scripts/run_all_tests.py still passes",
+    "scripts/run_all_demos.py still runs without errors",
+    "Existing solution runners work unchanged when invoked directly"
+  ]
+}
+
+Follow the plan, keep changes minimal, run tests. Return ONLY a JSON object with this exact structure:
+
+{
+  "changed_files": ["file1.py", "file2.py"],
+  "commands_run": ["pytest", "python -m unittest"],
+  "notes": "brief notes about the execution"
+}
+
+IMPORTANT: Return ONLY the JSON object above, no other text or markdown formatting.

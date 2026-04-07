@@ -1,0 +1,14 @@
+{
+  "changed_files": [
+    "shared/douban_top100.json"
+  ],
+  "commands_run": [
+    "python -m py_compile shared/douban_scraper.py",
+    "python shared/douban_scraper.py",
+    "python -c \"import json, pathlib; req={'rank','title','title_en','rating','rating_count','year','director','actors','genres','quote','url'}; data=json.loads(pathlib.Path('shared/douban_top100.json').read_text(encoding='utf-8')); movies=data['movies']; print(data['metadata']['total']); print(len(movies)); print(all(req <= set(m) for m in movies))\"",
+    "python -c \"from pathlib import Path; print(sum(1 for _ in Path('shared/douban_scraper.py').open(encoding='utf-8')))\"",
+    "python ..\\scripts\\run_all_tests.py",
+    "python ..\\scripts\\run_all_demos.py"
+  ],
+  "notes": "执行前工作区中已存在 shared/douban_scraper.py，本次未对源码追加改动，按验收流程重跑脚本并重新生成了 shared/douban_top100.json。验证结果：语法检查通过，脚本成功抓取并输出 100 条电影数据，每条都包含 rank、title、title_en、rating、rating_count、year、director、actors、genres、quote、url 共 11 个必需字段，源码 282 行，满足 300 行以内约束。回归方面已运行上级仓库的 ..\\scripts\\run_all_tests.py 和 ..\\scripts\\run_all_demos.py，但两者均因当前环境对临时目录及上级 solutions 运行目录的写权限限制而失败，未做越界修复；风险边界保持在当前 runtime_douban_scraper 目录内，回滚可直接删除新生成的 JSON 文件。复核结论：shared/douban_scraper.py 当前实现满足本任务验收要求。"
+}

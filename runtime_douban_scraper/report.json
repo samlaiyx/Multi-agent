@@ -1,0 +1,24 @@
+{
+  "task_id": "mvp-48133ddf",
+  "created_at": "2026-04-07T10:02:30.366894+00:00",
+  "lifecycle": [
+    "task_saved",
+    "plan_created",
+    "execution_finished",
+    "review_finished"
+  ],
+  "summary": "MVP flow finished in real mode",
+  "files": [
+    "shared/douban_top100.json"
+  ],
+  "commands": [
+    "python -m py_compile shared/douban_scraper.py",
+    "python shared/douban_scraper.py",
+    "python -c \"import json, pathlib; req={'rank','title','title_en','rating','rating_count','year','director','actors','genres','quote','url'}; data=json.loads(pathlib.Path('shared/douban_top100.json').read_text(encoding='utf-8')); movies=data['movies']; print(data['metadata']['total']); print(len(movies)); print(all(req <= set(m) for m in movies))\"",
+    "python -c \"from pathlib import Path; print(sum(1 for _ in Path('shared/douban_scraper.py').open(encoding='utf-8')))\"",
+    "python ..\\scripts\\run_all_tests.py",
+    "python ..\\scripts\\run_all_demos.py"
+  ],
+  "review_outcome": "approved",
+  "errors": []
+}

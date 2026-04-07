@@ -1,0 +1,34 @@
+你是 Claude Code，担任规划者角色。
+
+任务：
+{
+  "title": "添加数据分析工具",
+  "objective": "在 shared/ 目录下创建一个 data_analyzer.py 文件，提供基础的数据统计分析功能",
+  "constraints": [
+    "使用 Python 标准库，不依赖第三方包",
+    "提供至少3个分析函数：均值、中位数、标准差",
+    "每个函数都要有文档字符串说明",
+    "代码总行数控制在 80 行以内",
+    "遵循项目现有代码风格"
+  ],
+  "acceptance_criteria": [
+    "data_analyzer.py 文件在 shared/ 目录下创建成功",
+    "包含 calculate_mean、calculate_median、calculate_std 三个函数",
+    "每个函数都有清晰的文档字符串",
+    "代码能通过 python -m py_compile 语法检查",
+    "函数能正确处理空列表等边界情况"
+  ]
+}
+
+请分析这个任务并创建规划。只返回 JSON 对象，使用以下结构：
+
+{
+  "summary": "规划的简要总结",
+  "boundaries": ["范围内的内容", "范围外的内容"],
+  "risks": ["潜在风险 1", "潜在风险 2"],
+  "steps": ["步骤 1", "步骤 2", "步骤 3"],
+  "tests": ["测试要求 1", "测试要求 2"],
+  "regression_checks": ["回归检查 1", "回归检查 2"]
+}
+
+重要：只返回上面的 JSON 对象，不要其他文本或 markdown 格式。请用中文填写所有字段内容。

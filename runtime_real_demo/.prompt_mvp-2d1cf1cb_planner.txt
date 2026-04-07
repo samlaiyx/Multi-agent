@@ -1,0 +1,33 @@
+You are Claude Code acting as a planner.
+
+Task:
+{
+  "title": "Add CLI entry point",
+  "objective": "Create a cli.py file that provides a command-line interface for running different solutions",
+  "constraints": [
+    "Use argparse for CLI parsing",
+    "Support --solution and --mode arguments",
+    "Add --help documentation",
+    "Keep code under 100 lines",
+    "Follow existing code style"
+  ],
+  "acceptance_criteria": [
+    "cli.py file created in project root",
+    "Can run: python cli.py --solution 01 --mode mock",
+    "Help text is clear and complete",
+    "Code passes basic syntax check"
+  ]
+}
+
+Please analyze this task and create a plan. Return ONLY a JSON object with this exact structure:
+
+{
+  "summary": "brief summary of the plan",
+  "boundaries": ["what is in scope", "what is out of scope"],
+  "risks": ["potential risk 1", "potential risk 2"],
+  "steps": ["step 1", "step 2", "step 3"],
+  "tests": ["test requirement 1", "test requirement 2"],
+  "regression_checks": ["check 1", "check 2"]
+}
+
+IMPORTANT: Return ONLY the JSON object above, no other text or markdown formatting.

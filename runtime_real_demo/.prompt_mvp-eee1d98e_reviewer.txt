@@ -1,0 +1,84 @@
+你是 Claude Code，担任审查者角色。
+
+任务：
+{
+  "title": "添加数据分析工具",
+  "objective": "在 shared/ 目录下创建一个 data_analyzer.py 文件，提供基础的数据统计分析功能",
+  "constraints": [
+    "使用 Python 标准库，不依赖第三方包",
+    "提供至少3个分析函数：均值、中位数、标准差",
+    "每个函数都要有文档字符串说明",
+    "代码总行数控制在 80 行以内",
+    "遵循项目现有代码风格"
+  ],
+  "acceptance_criteria": [
+    "data_analyzer.py 文件在 shared/ 目录下创建成功",
+    "包含 calculate_mean、calculate_median、calculate_std 三个函数",
+    "每个函数都有清晰的文档字符串",
+    "代码能通过 python -m py_compile 语法检查",
+    "函数能正确处理空列表等边界情况"
+  ]
+}
+
+规划：
+{
+  "summary": "在 shared/ 目录下创建 data_analyzer.py，提供基础统计分析功能（均值、中位数、标准差），使用纯 Python 标准库实现，控制在 80 行以内",
+  "boundaries": [
+    "范围内：创建 data_analyzer.py 文件，实现三个基础统计函数（均值、中位数、标准差），添加文档字符串，处理边界情况",
+    "范围外：不涉及现有文件修改，不添加复杂统计功能（如回归分析、假设检验），不创建测试文件，不修改其他 shared/ 模块"
+  ],
+  "risks": [
+    "空列表或 None 输入可能导致异常，需要明确的边界处理",
+    "标准差计算涉及除法，样本量为 1 时需要特殊处理",
+    "中位数计算需要排序，可能影响原始数据（需使用副本）",
+    "浮点数精度问题可能在极端数据下出现"
+  ],
+  "steps": [
+    "在 shared/ 目录下创建 data_analyzer.py 文件",
+    "实现 calculate_mean 函数：计算算术平均值，处理空列表返回 None",
+    "实现 calculate_median 函数：计算中位数，处理奇偶数量情况，处理空列表返回 None",
+    "实现 calculate_std 函数：计算样本标准差，处理空列表和单元素列表返回 None 或 0",
+    "为每个函数添加详细的文档字符串（参数、返回值、异常说明）",
+    "运行 python -m py_compile shared/data_analyzer.py 验证语法",
+    "手动测试边界情况（空列表、单元素、正常数据）"
+  ],
+  "tests": [
+    "验证 calculate_mean([1, 2, 3, 4, 5]) 返回 3.0",
+    "验证 calculate_median([1, 2, 3, 4, 5]) 返回 3",
+    "验证 calculate_median([1, 2, 3, 4]) 返回 2.5",
+    "验证 calculate_std([2, 4, 4, 4, 5, 5, 7, 9]) 返回约 2.0",
+    "验证所有函数对空列表 [] 返回 None 或抛出明确异常",
+    "验证 calculate_std([5]) 返回 0.0（单元素标准差为 0）",
+    "运行 python -m py_compile shared/data_analyzer.py 确认无语法错误"
+  ],
+  "regression_checks": [
+    "运行 scripts/run_all_tests.py 确保现有测试全部通过",
+    "运行 scripts/run_all_demos.py 确保所有演示仍可正常运行",
+    "检查 shared/ 目录下其他模块（protocol.py、agent_gateways.py 等）未被意外修改",
+    "确认 data_analyzer.py 文件大小在 80 行以内",
+    "确认代码风格与现有 shared/ 模块一致（缩进、命名规范）"
+  ]
+}
+
+执行结果：
+{
+  "changed_files": [],
+  "commands_run": [
+    "python -m py_compile shared\\data_analyzer.py",
+    "python shared\\tests\\test_data_analyzer.py",
+    "python -c \"import importlib.util, pathlib; p=pathlib.Path('shared/data_analyzer.py'); spec=importlib.util.spec_from_file_location('data_analyzer', p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); assert m.calculate_mean([1,2,3,4,5]) == 3.0; assert m.calculate_median([1,2,3,4,5]) == 3; assert m.calculate_median([1,2,3,4]) == 2.5; assert round(m.calculate_std([2,4,4,4,5,5,7,9]), 10) == 2.0; assert m.calculate_mean([]) is None; assert m.calculate_median([]) is None; assert m.calculate_std([]) is None; assert m.calculate_std([5]) == 0.0\"",
+    "python ..\\scripts\\run_all_tests.py",
+    "python ..\\scripts\\run_all_demos.py"
+  ],
+  "notes": "执行后发现 `shared/data_analyzer.py` 与 `shared/tests/test_data_analyzer.py` 已存在且满足本任务验收标准，因此未做额外代码改动。文件级验证通过：语法检查通过、6 个单元测试通过、空列表和单元素等边界断言通过，且文件总行数为 26 行。仓库级回归命令已运行，但 `python ..\\scripts\\run_all_tests.py` 与 `python ..\\scripts\\run_all_demos.py` 因现有临时目录/运行时目录写权限问题失败，失败点位于其他 solution 模块，超出本次 `shared/data_analyzer.py` 任务边界；由于未修改文件，无需回滚。"
+}
+
+检查边界、测试和回归。只返回 JSON 对象，使用以下结构：
+
+{
+  "approved": true,
+  "summary": "审查的简要总结",
+  "risks": ["剩余风险 1", "剩余风险 2"]
+}
+
+重要：只返回上面的 JSON 对象，不要其他文本或 markdown 格式。请用中文填写所有字段内容。

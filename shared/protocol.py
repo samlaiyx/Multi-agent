@@ -16,6 +16,13 @@ class TaskSpec:
 
 
 @dataclass
+class ErrorInfo:
+    error_type: str
+    message: str
+    attempt: int
+
+
+@dataclass
 class ReportArtifact:
     task_id: str
     created_at: str
@@ -24,6 +31,7 @@ class ReportArtifact:
     files: list[str]
     commands: list[str]
     review_outcome: str
+    errors: list[ErrorInfo] = field(default_factory=list)
 
 
 def utc_ts() -> str:

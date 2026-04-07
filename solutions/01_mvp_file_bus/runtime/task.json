@@ -1,0 +1,16 @@
+{
+  "task_id": "mvp-beab10e8",
+  "title": "demo-mvp",
+  "objective": "Demonstrate the smallest Claude/Codex collaboration loop.",
+  "constraints": [
+    "minimal change",
+    "tests required",
+    "review required"
+  ],
+  "acceptance_criteria": [
+    "plan exists",
+    "execution exists",
+    "review exists",
+    "report exists"
+  ]
+}

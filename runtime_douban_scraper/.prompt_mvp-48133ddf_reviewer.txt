@@ -1,0 +1,105 @@
+你是 Claude Code，担任审查者角色。
+
+任务：
+{
+  "title": "抓取豆瓣电影 Top 100",
+  "objective": "在 shared/ 目录下创建 douban_scraper.py，抓取豆瓣电影 Top 250 的前 100 部电影数据并输出 JSON",
+  "constraints": [
+    "仅使用 Python 标准库（urllib.request, html.parser, json, time, dataclasses）",
+    "设置真实的 User-Agent 请求头",
+    "页面请求间隔 2-3 秒，避免被封禁",
+    "处理分页：每页 25 部电影，共需 4 页",
+    "提取 10 个字段：rank, title, title_en, rating, rating_count, year, director, actors, genres, quote, url",
+    "输出 JSON 格式，包含 metadata（抓取时间、来源、总数）和 movies 数组",
+    "代码总行数控制在 300 行以内",
+    "添加完整的文档字符串和类型注解（使用 from __future__ import annotations）",
+    "使用 dataclass 定义 Movie 数据结构",
+    "处理 HTTP 错误和解析异常"
+  ],
+  "acceptance_criteria": [
+    "douban_scraper.py 文件在 shared/ 目录下创建成功",
+    "包含 Movie dataclass、DoubanMovieParser(HTMLParser)、DoubanScraper 三个核心组件",
+    "能成功抓取至少 100 部电影数据",
+    "每部电影包含所有 10 个必需字段",
+    "输出 JSON 文件格式正确，包含 metadata 和 movies 两个顶层键",
+    "代码通过 python -m py_compile shared/douban_scraper.py 语法检查",
+    "处理网络错误（try-except）和空数据情况",
+    "请求间隔至少 2 秒（使用 time.sleep）",
+    "中文字符正确编码（UTF-8）"
+  ]
+}
+
+规划：
+{
+  "summary": "在 shared/ 目录下创建 douban_scraper.py，使用 Python 标准库抓取豆瓣电影 Top 250 的前 100 部电影数据，输出包含 10 个字段的 JSON 文件，代码控制在 300 行以内",
+  "boundaries": [
+    "范围内：创建 shared/douban_scraper.py，实现 Movie dataclass、DoubanMovieParser(HTMLParser)、DoubanScraper 三个核心组件",
+    "范围内：抓取前 4 页（100 部电影），提取 rank, title, title_en, rating, rating_count, year, director, actors, genres, quote, url 共 10 个字段",
+    "范围内：输出 JSON 格式，包含 metadata（抓取时间、来源、总数）和 movies 数组",
+    "范围内：添加文档字符串、类型注解、错误处理、请求间隔控制",
+    "范围外：不修改其他 shared/ 文件或现有解决方案",
+    "范围外：不使用第三方库（如 requests, BeautifulSoup）",
+    "范围外：不抓取超过 100 部电影",
+    "范围外：不创建独立的测试文件或 demo 脚本（仅创建爬虫本身）"
+  ],
+  "risks": [
+    "豆瓣网站 HTML 结构可能变化，导致解析失败",
+    "请求频率过高可能触发反爬虫机制（已通过 2-3 秒间隔缓解）",
+    "网络不稳定可能导致请求超时或失败",
+    "部分电影数据字段可能缺失（如英文标题、演员信息），需要容错处理",
+    "中文编码问题可能导致 JSON 输出乱码",
+    "HTMLParser 手动解析复杂 HTML 可能遗漏边界情况"
+  ],
+  "steps": [
+    "创建 shared/douban_scraper.py 文件框架，导入必需的标准库模块",
+    "定义 Movie dataclass，包含 10 个字段和类型注解",
+    "实现 DoubanMovieParser(HTMLParser)，解析单页 HTML 提取电影数据",
+    "实现 DoubanScraper 类，包含 fetch_page()、parse_movies()、scrape() 方法",
+    "添加请求头（User-Agent）、错误处理（try-except）、请求间隔（time.sleep 2-3 秒）",
+    "实现 JSON 输出逻辑，包含 metadata 和 movies 两个顶层键",
+    "添加 main() 函数和 if __name__ == '__main__' 入口",
+    "运行 python -m py_compile shared/douban_scraper.py 检查语法",
+    "执行 python shared/douban_scraper.py 测试实际抓取（如果网络可达）"
+  ],
+  "tests": [
+    "语法检查：python -m py_compile shared/douban_scraper.py 必须通过",
+    "代码行数检查：wc -l shared/douban_scraper.py 必须 <= 300 行",
+    "数据结构验证：Movie dataclass 包含所有 10 个必需字段",
+    "JSON 格式验证：输出文件包含 metadata 和 movies 两个顶层键",
+    "数据完整性：抓取至少 100 部电影，每部电影包含所有必需字段（允许部分字段为空字符串）",
+    "中文编码：JSON 文件使用 UTF-8 编码，中文字符正确显示"
+  ],
+  "regression_checks": [
+    "运行 scripts/run_all_tests.py 确保现有测试全部通过",
+    "运行 scripts/run_all_demos.py 确保现有 demo 可正常运行",
+    "检查 shared/ 目录下其他文件（agent_gateways.py, prompt_builders.py, protocol.py）未被修改",
+    "检查 solutions/ 目录下所有解决方案的 runtime/ 目录未被污染",
+    "确认新增的 douban_scraper.py 不会被 git 忽略（不在 .gitignore 中）"
+  ]
+}
+
+执行结果：
+{
+  "changed_files": [
+    "shared/douban_top100.json"
+  ],
+  "commands_run": [
+    "python -m py_compile shared/douban_scraper.py",
+    "python shared/douban_scraper.py",
+    "python -c \"import json, pathlib; req={'rank','title','title_en','rating','rating_count','year','director','actors','genres','quote','url'}; data=json.loads(pathlib.Path('shared/douban_top100.json').read_text(encoding='utf-8')); movies=data['movies']; print(data['metadata']['total']); print(len(movies)); print(all(req <= set(m) for m in movies))\"",
+    "python -c \"from pathlib import Path; print(sum(1 for _ in Path('shared/douban_scraper.py').open(encoding='utf-8')))\"",
+    "python ..\\scripts\\run_all_tests.py",
+    "python ..\\scripts\\run_all_demos.py"
+  ],
+  "notes": "执行前工作区中已存在 shared/douban_scraper.py，本次未对源码追加改动，按验收流程重跑脚本并重新生成了 shared/douban_top100.json。验证结果：语法检查通过，脚本成功抓取并输出 100 条电影数据，每条都包含 rank、title、title_en、rating、rating_count、year、director、actors、genres、quote、url 共 11 个必需字段，源码 282 行，满足 300 行以内约束。回归方面已运行上级仓库的 ..\\scripts\\run_all_tests.py 和 ..\\scripts\\run_all_demos.py，但两者均因当前环境对临时目录及上级 solutions 运行目录的写权限限制而失败，未做越界修复；风险边界保持在当前 runtime_douban_scraper 目录内，回滚可直接删除新生成的 JSON 文件。复核结论：shared/douban_scraper.py 当前实现满足本任务验收要求。"
+}
+
+检查边界、测试和回归。只返回 JSON 对象，使用以下结构：
+
+{
+  "approved": true,
+  "summary": "审查的简要总结",
+  "risks": ["剩余风险 1", "剩余风险 2"]
+}
+
+重要：只返回上面的 JSON 对象，不要其他文本或 markdown 格式。请用中文填写所有字段内容。

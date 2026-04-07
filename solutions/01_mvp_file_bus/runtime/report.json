@@ -1,0 +1,21 @@
+{
+  "task_id": "mvp-beab10e8",
+  "created_at": "2026-04-07T07:16:05.238881+00:00",
+  "lifecycle": [
+    "task_saved",
+    "plan_created",
+    "execution_finished",
+    "review_finished"
+  ],
+  "summary": "MVP flow finished in mock mode",
+  "files": [
+    "demo.py",
+    "tests/test_demo.py"
+  ],
+  "commands": [
+    "pytest",
+    "python -m unittest"
+  ],
+  "review_outcome": "approved",
+  "errors": []
+}

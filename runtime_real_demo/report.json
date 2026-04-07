@@ -1,0 +1,21 @@
+{
+  "task_id": "mvp-eee1d98e",
+  "created_at": "2026-04-07T08:50:10.588120+00:00",
+  "lifecycle": [
+    "task_saved",
+    "plan_created",
+    "execution_finished",
+    "review_finished"
+  ],
+  "summary": "MVP flow finished in real mode",
+  "files": [],
+  "commands": [
+    "python -m py_compile shared\\data_analyzer.py",
+    "python shared\\tests\\test_data_analyzer.py",
+    "python -c \"import importlib.util, pathlib; p=pathlib.Path('shared/data_analyzer.py'); spec=importlib.util.spec_from_file_location('data_analyzer', p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); assert m.calculate_mean([1,2,3,4,5]) == 3.0; assert m.calculate_median([1,2,3,4,5]) == 3; assert m.calculate_median([1,2,3,4]) == 2.5; assert round(m.calculate_std([2,4,4,4,5,5,7,9]), 10) == 2.0; assert m.calculate_mean([]) is None; assert m.calculate_median([]) is None; assert m.calculate_std([]) is None; assert m.calculate_std([5]) == 0.0\"",
+    "python ..\\scripts\\run_all_tests.py",
+    "python ..\\scripts\\run_all_demos.py"
+  ],
+  "review_outcome": "approved",
+  "errors": []
+}

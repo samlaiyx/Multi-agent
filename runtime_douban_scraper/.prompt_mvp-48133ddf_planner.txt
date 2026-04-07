@@ -1,0 +1,43 @@
+你是 Claude Code，担任规划者角色。
+
+任务：
+{
+  "title": "抓取豆瓣电影 Top 100",
+  "objective": "在 shared/ 目录下创建 douban_scraper.py，抓取豆瓣电影 Top 250 的前 100 部电影数据并输出 JSON",
+  "constraints": [
+    "仅使用 Python 标准库（urllib.request, html.parser, json, time, dataclasses）",
+    "设置真实的 User-Agent 请求头",
+    "页面请求间隔 2-3 秒，避免被封禁",
+    "处理分页：每页 25 部电影，共需 4 页",
+    "提取 10 个字段：rank, title, title_en, rating, rating_count, year, director, actors, genres, quote, url",
+    "输出 JSON 格式，包含 metadata（抓取时间、来源、总数）和 movies 数组",
+    "代码总行数控制在 300 行以内",
+    "添加完整的文档字符串和类型注解（使用 from __future__ import annotations）",
+    "使用 dataclass 定义 Movie 数据结构",
+    "处理 HTTP 错误和解析异常"
+  ],
+  "acceptance_criteria": [
+    "douban_scraper.py 文件在 shared/ 目录下创建成功",
+    "包含 Movie dataclass、DoubanMovieParser(HTMLParser)、DoubanScraper 三个核心组件",
+    "能成功抓取至少 100 部电影数据",
+    "每部电影包含所有 10 个必需字段",
+    "输出 JSON 文件格式正确，包含 metadata 和 movies 两个顶层键",
+    "代码通过 python -m py_compile shared/douban_scraper.py 语法检查",
+    "处理网络错误（try-except）和空数据情况",
+    "请求间隔至少 2 秒（使用 time.sleep）",
+    "中文字符正确编码（UTF-8）"
+  ]
+}
+
+请分析这个任务并创建规划。只返回 JSON 对象，使用以下结构：
+
+{
+  "summary": "规划的简要总结",
+  "boundaries": ["范围内的内容", "范围外的内容"],
+  "risks": ["潜在风险 1", "潜在风险 2"],
+  "steps": ["步骤 1", "步骤 2", "步骤 3"],
+  "tests": ["测试要求 1", "测试要求 2"],
+  "regression_checks": ["回归检查 1", "回归检查 2"]
+}
+
+重要：只返回上面的 JSON 对象，不要其他文本或 markdown 格式。请用中文填写所有字段内容。

@@ -1,0 +1,81 @@
+You are Claude Code acting as a reviewer.
+
+Task:
+{
+  "title": "添加数据分析工具",
+  "objective": "在 shared/ 目录下创建一个 data_analyzer.py 文件，提供基础的数据统计分析功能",
+  "constraints": [
+    "使用 Python 标准库，不依赖第三方包",
+    "提供至少3个分析函数：均值、中位数、标准差",
+    "每个函数都要有文档字符串说明",
+    "代码总行数控制在 80 行以内",
+    "遵循项目现有代码风格"
+  ],
+  "acceptance_criteria": [
+    "data_analyzer.py 文件在 shared/ 目录下创建成功",
+    "包含 calculate_mean、calculate_median、calculate_std 三个函数",
+    "每个函数都有清晰的文档字符串",
+    "代码能通过 python -m py_compile 语法检查",
+    "函数能正确处理空列表等边界情况"
+  ]
+}
+
+Plan:
+{
+  "summary": "Create data_analyzer.py in shared/ with three statistical functions (mean, median, std) using only Python stdlib, under 80 lines",
+  "boundaries": [
+    "In scope: Create shared/data_analyzer.py with calculate_mean, calculate_median, calculate_std functions",
+    "In scope: Add docstrings and handle edge cases like empty lists",
+    "In scope: Syntax validation with py_compile",
+    "Out of scope: Advanced statistical functions beyond mean/median/std",
+    "Out of scope: Integration with existing solutions or orchestrators",
+    "Out of scope: Unit test file creation (only syntax check required)"
+  ],
+  "risks": [
+    "Edge case handling (empty list, None values, non-numeric data) may require careful validation",
+    "Standard deviation calculation requires choosing between population vs sample std",
+    "Median calculation for even-length lists requires averaging middle two values"
+  ],
+  "steps": [
+    "Create shared/data_analyzer.py file",
+    "Implement calculate_mean with docstring and empty list handling",
+    "Implement calculate_median with docstring and even/odd length handling",
+    "Implement calculate_std with docstring (use sample std with n-1 denominator)",
+    "Verify total line count is under 80",
+    "Run python -m py_compile shared/data_analyzer.py for syntax validation"
+  ],
+  "tests": [
+    "Syntax check passes: python -m py_compile shared/data_analyzer.py",
+    "Manual verification: each function handles empty list gracefully",
+    "Manual verification: functions return correct types (float for mean/std, float for median)"
+  ],
+  "regression_checks": [
+    "Run scripts/run_all_tests.py to ensure no existing tests break",
+    "Verify shared/ directory structure remains clean"
+  ]
+}
+
+Execution:
+{
+  "changed_files": [],
+  "commands_run": [
+    "Get-ChildItem -Force .",
+    "Get-ChildItem -Force .\\shared",
+    "Get-ChildItem -Recurse -File | Select-Object -First 40 -ExpandProperty FullName",
+    "Get-Location",
+    "Test-Path .\\scripts\\run_all_tests.py",
+    "Get-ChildItem -Recurse -Filter run_all_tests.py | Select-Object -ExpandProperty FullName",
+    "apply_patch (attempted to add shared/data_analyzer.py)"
+  ],
+  "notes": "Execution was blocked by the current read-only environment. The repository currently has no shared/ directory, and the write attempt to create shared/data_analyzer.py was rejected by sandbox/approval settings, so no files were changed and py_compile/run_all_tests.py could not be executed."
+}
+
+Check boundaries, tests, and regression. Return ONLY a JSON object with this exact structure:
+
+{
+  "approved": true,
+  "summary": "brief summary of the review",
+  "risks": ["remaining risk 1", "remaining risk 2"]
+}
+
+IMPORTANT: Return ONLY the JSON object above, no other text or markdown formatting.

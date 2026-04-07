@@ -9,6 +9,7 @@ DEMOS = [
     ROOT / "solutions/01_mvp_file_bus/run_demo.py",
     ROOT / "solutions/02_event_driven/run_demo.py",
     ROOT / "solutions/03_service_orchestrator/run_demo.py",
+    ROOT / "solutions/04_dag_orchestrator/run_demo.py",
 ]
 
 
